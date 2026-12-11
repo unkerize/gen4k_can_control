@@ -8,6 +8,6 @@ __pycache__/
 *.dcu
 *.~*
 *.exe
+!win_sys/SysMon.exe
 *.dsk
 xchng/*.zip
-xchng/Gen/
