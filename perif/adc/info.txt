@@ -1,0 +1,24 @@
+
+single
+continues
+
+int-driven
+dma-driven
+
+adc_init(buf, chans, chan_num, sample, handler, options)
+adc_start()
+adc_busy()
+adc_get_vcc()
+
+adc_set_clk()
+
+adc_stop
+
+separate unit
+scale
+filter
+
+
+ buf = init
+
+ adc_

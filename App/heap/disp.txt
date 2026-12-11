@@ -1,0 +1,263 @@
+
+
+
+void _oled_vis_work_page00(void)
+{
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+
+  sprintf(str_temp, "%s", "CHARGE");
+  oled_put_str_xy(str_temp, 36,  0);
+
+
+
+  oled_line(BAT_X1, BAT_Y1, BAT_X1 + BAT_WIDTH, BAT_Y1);
+  oled_line(BAT_X1, BAT_Y1 + BAT_HEIGHT , BAT_X1 + BAT_WIDTH, BAT_Y1 + BAT_HEIGHT);
+  oled_line(BAT_X1, BAT_Y1 , BAT_X1, BAT_Y1 + BAT_HEIGHT);
+
+  oled_line(BAT_X1+BAT_WIDTH, BAT_Y1 , BAT_X1+BAT_WIDTH, BAT_Y1+BAT_PLUS_OFFSET);
+  oled_line(BAT_X1+BAT_WIDTH, BAT_Y1+BAT_HEIGHT , BAT_X1+BAT_WIDTH, BAT_Y1+BAT_HEIGHT-BAT_PLUS_OFFSET);
+
+  oled_line(BAT_X1+BAT_WIDTH+BAT_PLUS_WIDTH , BAT_Y1+BAT_PLUS_OFFSET , BAT_X1+BAT_WIDTH+BAT_PLUS_WIDTH , BAT_Y1+BAT_PLUS_OFFSET+BAT_PLUS_HEIGHT);
+  oled_line(BAT_X1+BAT_WIDTH, BAT_Y1+BAT_PLUS_OFFSET , BAT_X1+BAT_WIDTH+BAT_PLUS_WIDTH , BAT_Y1+BAT_PLUS_OFFSET);
+  oled_line(BAT_X1+BAT_WIDTH, BAT_Y1+BAT_PLUS_OFFSET+BAT_PLUS_HEIGHT , BAT_X1+BAT_WIDTH+BAT_PLUS_WIDTH , BAT_Y1+BAT_PLUS_OFFSET+BAT_PLUS_HEIGHT);
+
+  oled_set_font((oled_font_t*) &oled_font_7x16);
+
+  switch (vis_bat_flow_state) {
+    case 0: {sprintf(str_temp, "%s", "  "); break;}
+    case 1: {sprintf(str_temp, "%s", "> "); break;}
+    case 2: {sprintf(str_temp, "%s", ">>"); break;}
+    case 3: {sprintf(str_temp, "%s", ">>>"); break;}
+  }
+
+  oled_put_str_xy(str_temp, 0,  20);
+
+  sprintf(str_temp, "%s", "68%");
+  oled_put_str_xy(str_temp, 48, 20);
+
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+
+  sprintf(str_temp, "%s", "ESTIMATED TIME");
+  oled_put_str_xy(str_temp, 8, 48);
+
+
+  sprintf(str_temp, "%d%s%d%s", 4, "H ", 32, "m");
+  oled_put_str_xy(str_temp, 38, 56);
+}
+
+
+void _oled_vis_work_page000(void)
+{
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+
+  sprintf(str_temp, "%s", "DISCHARGE");
+  oled_put_str_xy(str_temp, 22,  0);
+
+  oled_line(BAT_X1, BAT_Y1, BAT_X1 + BAT_WIDTH, BAT_Y1);
+  oled_line(BAT_X1, BAT_Y1 + BAT_HEIGHT , BAT_X1 + BAT_WIDTH, BAT_Y1 + BAT_HEIGHT);
+  oled_line(BAT_X1, BAT_Y1 , BAT_X1, BAT_Y1 + BAT_HEIGHT);
+
+  oled_line(BAT_X1+BAT_WIDTH, BAT_Y1 , BAT_X1+BAT_WIDTH, BAT_Y1+BAT_PLUS_OFFSET);
+  oled_line(BAT_X1+BAT_WIDTH, BAT_Y1+BAT_HEIGHT , BAT_X1+BAT_WIDTH, BAT_Y1+BAT_HEIGHT-BAT_PLUS_OFFSET);
+
+  oled_line(BAT_X1+BAT_WIDTH+BAT_PLUS_WIDTH , BAT_Y1+BAT_PLUS_OFFSET , BAT_X1+BAT_WIDTH+BAT_PLUS_WIDTH , BAT_Y1+BAT_PLUS_OFFSET+BAT_PLUS_HEIGHT);
+  oled_line(BAT_X1+BAT_WIDTH, BAT_Y1+BAT_PLUS_OFFSET , BAT_X1+BAT_WIDTH+BAT_PLUS_WIDTH , BAT_Y1+BAT_PLUS_OFFSET);
+  oled_line(BAT_X1+BAT_WIDTH, BAT_Y1+BAT_PLUS_OFFSET+BAT_PLUS_HEIGHT , BAT_X1+BAT_WIDTH+BAT_PLUS_WIDTH , BAT_Y1+BAT_PLUS_OFFSET+BAT_PLUS_HEIGHT);
+
+  oled_set_font((oled_font_t*) &oled_font_7x16);
+
+  switch (vis_bat_flow_state) {
+    case 0: {sprintf(str_temp, "%s", "  "); break;}
+    case 1: {sprintf(str_temp, "%s", "> "); break;}
+    case 2: {sprintf(str_temp, "%s", ">>"); break;}
+    case 3: {sprintf(str_temp, "%s", ">>>"); break;}
+  }
+
+  oled_put_str_xy(str_temp, 92,  20);
+
+  sprintf(str_temp, "%s", "68%");
+  oled_put_str_xy(str_temp, 48, 20);
+
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+
+  sprintf(str_temp, "%s", "ESTIMATED TIME");
+  oled_put_str_xy(str_temp, 8, 48);
+
+
+  sprintf(str_temp, "%d%s%d%s", 4, "H ", 32, "m");
+  oled_put_str_xy(str_temp, 38, 56);
+}
+
+
+
+
+
+void oled_vis_work_page0(void)
+{
+//  oled_set_font((oled_font_t*) &oled_font_7x16);
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  sprintf(str_temp, "%s", "charge");
+  oled_put_str_xy(str_temp, 0,  0);
+  
+  sprintf(str_temp, "%s", "220V");
+  oled_put_str_xy(str_temp, 96,  0);
+  
+  str_temp[0] = 0xBF;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 76,  0);
+  
+  
+//  sprintf(str_temp, "%s", "DISCHARGE");
+//  oled_put_str(str_temp);
+  
+  oled_set_font((oled_font_t*) &oled_font_7x16);
+  str_temp[0] = 0xB7;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 74,  18);
+  
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  sprintf(str_temp, "%.*f%s", 1, 56.6, "A");
+  oled_put_str_xy(str_temp, 0,  16);
+  
+  sprintf(str_temp, "%d%s", 1023, "W");
+  oled_put_str_xy(str_temp, 0,  25);
+  
+  
+  switch (vis_bat_flow_state) {
+    case 0: {sprintf(str_temp, "%s", "  "); break;}
+    case 1: {sprintf(str_temp, "%s", "> "); break;}
+    case 2: {sprintf(str_temp, "%s", ">>"); break;}
+    case 3: {sprintf(str_temp, "%s", ">>>"); break;}
+  }
+  
+  oled_put_str_xy(str_temp, 44,  20);
+  
+  sprintf(str_temp, "%s", "68%");
+  oled_put_str_xy(str_temp, 96, 16);
+  
+  sprintf(str_temp, "%s", "52.3V");
+  oled_put_str_xy(str_temp, 88, 25);
+  
+  sprintf(str_temp, "%s", " time to full:");
+  oled_put_str_xy(str_temp, 0, 48);
+  
+  
+  sprintf(str_temp, "%d%s%d%s", 4, "H ", 32, "m");
+  oled_put_str_xy(str_temp, 38, 56);
+  
+}
+
+
+void oled_vis_work_page1(void)
+{
+//  oled_set_font((oled_font_t*) &oled_font_7x16);
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  sprintf(str_temp, "%s", "DISCHARGE");
+  oled_put_str_xy(str_temp, 0,  0);
+  
+/*
+  sprintf(str_temp, "%s", "220V");
+  oled_put_str_xy(str_temp, 90,  0);
+  
+  str_temp[0] = 0xBF;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 76,  0);
+*/  
+  
+  
+  oled_set_font((oled_font_t*) &oled_font_7x16);
+  str_temp[0] = 0xB7;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 48,  16);
+  
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  sprintf(str_temp, "%.*f%s", 1, 56.6, "A");
+  oled_put_str_xy(str_temp, 80,  16);
+  
+  sprintf(str_temp, "%d%s", 1023, "W");
+  oled_put_str_xy(str_temp, 80,  25);
+  
+  
+  switch (vis_bat_flow_state) {
+    case 0: {sprintf(str_temp, "%s", "  "); break;}
+    case 1: {sprintf(str_temp, "%s", "> "); break;}
+    case 2: {sprintf(str_temp, "%s", ">>"); break;}
+  }
+  
+  oled_put_str_xy(str_temp, 60,  20);
+  
+  sprintf(str_temp, "%s", "68%");
+  oled_put_str_xy(str_temp,  0, 16);
+  
+  sprintf(str_temp, "%s", "52.3V");
+  oled_put_str_xy(str_temp, 0, 25);
+  
+  sprintf(str_temp, "%s", " time to empty:");
+  oled_put_str_xy(str_temp, 0, 48);
+  
+  
+  sprintf(str_temp, "%d%s%d%s", 9, "h  ", 32, "m");
+  oled_put_str_xy(str_temp, 30, 56);
+  
+}
+
+
+void oled_vis_work_page2(void)
+{
+//  oled_set_font((oled_font_t*) &oled_font_7x16);
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  sprintf(str_temp, "%s", "STANDBY");
+  oled_put_str_xy(str_temp, 0,  0);
+  
+  sprintf(str_temp, "%s", "220V");
+  oled_put_str_xy(str_temp, 90,  0);
+  
+//  str_temp[0] = 0xBF;
+//  str_temp[1] = 0;
+//  oled_put_str_xy(str_temp, 76,  0);
+  
+  
+//  sprintf(str_temp, "%s", "DISCHARGE");
+//  oled_put_str(str_temp);
+  
+  oled_set_font((oled_font_t*) &oled_font_7x16);
+  str_temp[0] = 0xB7;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 64,  16);
+  
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+//  sprintf(str_temp, "%.*f%s", 1, 56.6, "A");
+//  oled_put_str_xy(str_temp, 0,  16);
+  
+//  sprintf(str_temp, "%d%s", 1023, "W");
+//  oled_put_str_xy(str_temp, 0,  25);
+  
+  
+  switch (vis_bat_flow_state) {
+    case 0: {sprintf(str_temp, "%s", "  "); break;}
+    case 1: {sprintf(str_temp, "%s", "> "); break;}
+    case 2: {sprintf(str_temp, "%s", ">>"); break;}
+  }
+  
+//  oled_put_str_xy(str_temp, 44,  20);
+  
+  sprintf(str_temp, "%s", "68%");
+  oled_put_str_xy(str_temp, 80, 16);
+  
+  sprintf(str_temp, "%s", "52.3V");
+  oled_put_str_xy(str_temp, 80, 25);
+  
+  sprintf(str_temp, "%s", "    BATTERY:");
+  oled_put_str_xy(str_temp, 0, 48);
+  
+  
+  sprintf(str_temp, "%s%", "ON UTILITY");
+  oled_put_str_xy(str_temp, 20, 56);
+}
+

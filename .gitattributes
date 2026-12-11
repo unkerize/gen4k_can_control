@@ -1,0 +1,15 @@
+* text=auto eol=crlf
+*.pdf binary
+*.png binary
+*.PNG binary
+*.jpg binary
+*.zip binary
+*.exe binary
+*.dcu binary
+*.res binary
+*.lib binary
+*.a binary
+*.o binary
+*.axf binary
+*.hex binary
+*.bin binary

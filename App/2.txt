@@ -1,0 +1,69 @@
+void can_rx_handler(uint32_t tag)
+{
+  if (inv_led_rx)
+  {
+    if ((tick_get_count() - inv_led_tick_start) >= 40000U)
+    {
+      inv_led_rx = 0;
+      pin_clr(INV_LED_RX_PORT, INV_LED_RX_PIN);
+    }
+  }
+
+  if (can_get_rxfifo_level(1) > 0)
+  {
+    pin_set(INV_LED_RX_PORT, INV_LED_RX_PIN);
+    can_get_rxfifo(1, &can_pack_rx.header, can_pack_rx.rx_buf);
+
+    inv_monitor_update();
+
+    can_pack_rx.trig = 1;
+
+    inv_monitor->can_conn_cnt = 0;
+
+    inv_led_rx = 1;
+    inv_led_tick_start = tick_get_count();
+  }
+}
+
+void can_tick_handler(uint32_t tag)
+{
+  if (inv_monitor->can_conn_cnt < INV_CONN_MAX) inv_monitor->can_conn_cnt++;
+
+  inv_monitor->can_conn_status = 1 - (inv_monitor->can_conn_cnt == INV_CONN_MAX);
+
+//  if (monitor.can_conn_status) pin_set(INV_LED_RX_PORT, INV_LED_RX_PIN);
+//  else pin_clr(INV_LED_RX_PORT, INV_LED_RX_PIN);
+}
+
+
+
+  uint32_t bus_act;
+
+void test_tx_busy_tick(uint32_t tag)
+{
+//  pin_set(GPIOB, 15);
+  
+  ap_set_inv_params(5);
+  
+//  while(FDCAN1->TXBRP & 1) {};
+    
+//  pin_clr(GPIOB, 15);
+    
+  
+//  bus_act = (FDCAN1->PSR >> 3) & 3;
+  
+//  pin_set(GPIOB, 15);
+}
+
+void test_tx_busy_poll(uint32_t tag)
+{
+//  if (can_bus_tx_active
+  
+//  if (FDCAN1->TXBRP & (1<<can_get_tx_fifo_indx())) pin_set(GPIOB, 15);
+//  else pin_clr(GPIOB, 15);
+  
+//  if (FDCAN1->TXBTO & (1<<can_get_tx_fifo_indx())  ) pin_set(GPIOA, 10);
+//  else pin_clr(GPIOA, 10);
+  
+}
+

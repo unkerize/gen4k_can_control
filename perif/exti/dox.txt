@@ -1,0 +1,25 @@
+Usage:
+
+1) in App declare user handler:
+
+void EXTI0_1_IRQHandler(void)
+{
+  if (exti_check(1) )
+  {
+    pin_set(GPIOA,2);
+
+    exti_reset(1);
+
+    pin_clr(GPIOA,2);
+
+  }
+}
+
+
+2) call setup in app:
+
+  exti_setup(GPIO_PA, 3, EXTI_CFG_FALLING*1 | EXTI_CFG_RISING*0 | EXTI_CFG_ENABLE);
+  NVIC_SetPriority(EXTI0_1_IRQn,  0x2); // optional
+  NVIC_EnableIRQ(EXTI0_1_IRQn);
+
+

@@ -1,0 +1,5 @@
+
+// dev - development
+// rdy - ready
+// tst - testing
+// nrl - not realeased

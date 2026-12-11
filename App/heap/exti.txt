@@ -1,0 +1,21 @@
+
+void exti_handler_0(void)
+{
+  pin_set(GPIOC,0);
+  pin_set(GPIOA,2);
+	
+	sys_us_delay(100);
+	
+  pin_clr(GPIOC,0);
+  pin_clr(GPIOA,2);
+}
+
+void exti_handler_2(void)
+{
+  pin_set(GPIOC, 1);
+	
+	sys_us_delay(50);
+	
+  pin_clr(GPIOC, 1);
+}
+

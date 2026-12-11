@@ -1,0 +1,35 @@
+
+SYSTEM
+ - SYNC[SYS_TICK]
+ - rts [timer]
+ - nvic_priorities +
+
+UNITS
+ - nts +
+
+
+F030
+ - clk +
+ - exti +
+ - gpio +
+ - remap +
+ - sys_cfg_clk_en at startup +
+ - flash +
+ - dma +
+ - uart + [half_duplex+, 485+]
+ - spi +
+ - i2c +
+ - adc +
+
+G030
+ - clk+
+ - gpio+
+ - sys_cfg_clk_en at startup+
+ - remap+
+ - flash+
+ - dma+
+ - uart + [half_duplex+, 485+]
+ - exti+
+ - spi+
+ - i2c+
+ - adc+

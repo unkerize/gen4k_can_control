@@ -1,0 +1,90 @@
+void app_init(void)
+{
+//  s1.init();
+//  s2.init();
+//  uint16_t i;
+//  periph_init();
+//  USART1_IRQHandler();
+	
+//	RCC->AHBENR |= RCC_AHBENR_CRCEN;
+	
+  gpio_init();
+  
+//  t15_init();
+  
+//#ifdef UART_ONLY  
+//  uart.Init(9600, &uartTxHandler, &uartRxHandler);
+//#endif  
+
+
+  
+//#ifndef UART_ONLY  
+  nts1.Init(115200);
+  nts1.AddCmd(0, &cm1Handler);
+  nts1.AddCmd(1, &cm2Handler);
+//#endif  
+  
+
+	
+//  NVIC_SetPriority(EXTI0_1_IRQn,  0x2);
+//  NVIC_SetPriority(EXTI2_3_IRQn,  0x0);
+//  NVIC_SetPriority(EXTI4_15_IRQn, 0xff);
+	
+//  exti_setup(GPIO_PA, 0, EXTI_CFG_FALLING*0 | EXTI_CFG_RISING*1 | EXTI_CFG_ENABLE);
+//  exti_setup(GPIO_PA, 2, EXTI_CFG_FALLING*0 | EXTI_CFG_RISING*1 | EXTI_CFG_ENABLE);
+	
+//  tim_init();
+  
+//  clk_tim_init();
+//  cnt_tim_init();
+//  tims_init();
+
+// adc_buff = adc_add(ADC1, (uint8_t*) adc_channels, ADC_CHAN_NUM, 12, 0, 0 , 0x07); //&ledPulse1
+//  spi_inst = spiAdd(SPI1, spioOsNON | spioMODE1 | spioBR4 | spioMSBF | spioOsST | (spi_CS_inst <<spioOSindx_bp) );
+//  spi_CS_inst = stAddTask(&spi_CS_deassert,stf_event);
+  
+  // libs/units init
+//  flashInit(&cfg, 0, sizeof(cfg), 0);
+//  update_cfg();
+  
+//  conn_ds();
+//  conn_uart();
+  
+//	while (1) {};
+  
+  
+  
+//  stAddTask(&ledTask1,stf_1kHz);
+//  stAddTask(&comp2_monitor	,stf_ring);
+
+  stAddTask(&ledTask1, SYS_STF_10Hz);
+//  stAddTask(&ledTask3, SYS_STF_10Hz);
+//  stAddTask(&ledTask2, SYS_STF_10Hz);
+//  stAddTask(&tx_h, SYS_STF_10Hz);
+//  stAddTask(&tx_h, SYS_STF_RING);
+  
+	
+//  t_id = stAddTask(&test_delay, SYS_STF_1kHz);
+	
+//  stAddTask(&master_task, SYS_STF_100Hz);
+	
+//  stAddTask(&test_crc_h, SYS_STF_100Hz);
+	
+//  t3 = stAddTask(&ledTask3,stf_10Hz);
+//  t4 = stAddTask(&ledTask4,stf_10Hz);
+  
+//  stSleepTask(t2);
+//  stSleepTask(t3);
+  
+//  stAddTask(&pi_reg,stf_1kHz);
+//  stAddTask(&tep_reg,stf_10Hz);
+  
+//  stAddTask(&comm_blink_handler,stf_1kHz);
+//  stAddTask(&spi_tick,stf_1kHz);
+
+//  fl_retcode = flash_init(0, buf1, buf1def, 8, FLASH_CHECK_CRC*1 | FLASH_REWRITE*1);
+//	while(flash_busy() ) {}
+	
+//  fl_retcode = flash_init(1, buf2, buf2def, 8, FLASH_CHECK_CRC*1 | FLASH_REWRITE*1);
+//	while(flash_busy() ) {}
+}

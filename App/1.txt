@@ -1,0 +1,159 @@
+  /*
+  char str_temp[32];
+  uint8_t x;
+  uint8_t i;
+  int16_t ang;
+  int16_t bat_lev;
+  int16_t vbat;
+  int16_t step;
+  uint8_t l;
+  float ang_f;
+//  float step;
+  
+//  oled_line(0, 15, 127, 15);
+//  oled_line(0, 63-11, 127, 63-11);
+  
+//  return;
+
+
+//  ssd1306_DrawArc(ARC_X, ARC_Y, ARC_RADIUS, ARC_ANG_START, ARC_ANG_END); //
+
+//  ssd1306_Vector_End(ARC_X, 1, 32, ARC_RADIUS, ARC_OFS);
+
+//  for (i = 0; i < 9; i++)
+//  {
+//    ssd1306_Vector_End(ARC_X, 1, i * 16, 54, 32);
+//  }
+
+//  ang = monitor.enc_pos*128/PWM_RANGE_PULSE;
+
+//  ssd1306_Vector_End(ARC_X, 1, 128-ang, 54-12 , 128);
+
+//    ssd1306_Vector_End(ARC_X, 2, 128, 54, 32);
+
+
+//  ssd1306_Vector(ARC_X, 1, 64, VECTOR_RADIUS);
+
+//  step = (1<<enc_inc_step);
+//  sprintf(str_temp, "%s%i", "x ", step);
+  
+//  step = 1234;
+  
+////
+//  sprintf(str_temp, "%s", "AC-B");
+//  str_temp[2] = 0x1a;
+//  str_temp[3] = 0xb3 + vis_bat_cnt;
+//  oled_put_str_xy(str_temp, 1,  0);
+////
+  sprintf(str_temp, "%s", "DC-INV");
+  str_temp[2] = 0x1a;
+  oled_put_str_xy(str_temp, 1,  0);
+  
+  //-------
+  
+  sprintf(str_temp, "%s", "75%");
+  oled_put_str_xy(str_temp, 90,  0);
+  
+  sprintf(str_temp, "%s", "1");
+  str_temp[0] = 0xB8;
+  oled_put_str_xy(str_temp, 120,  0);
+  
+  
+  
+  //-------
+  
+  
+//  sprintf(str_temp, "%s%i", "x ", step);
+
+//  step = step_list[enc_inc_step]/10.0f;
+//  sprintf(str_temp, "%s%.*f", "+", 1, step);
+
+  sprintf(str_temp, "%s", "OUTV");
+  oled_put_str_xy(str_temp, 1,  16);
+  
+  sprintf(str_temp, "%s", "BATV");
+  oled_put_str_xy(str_temp, 1,  32);
+  
+  sprintf(str_temp, "%s", "BATI");
+  oled_put_str_xy(str_temp, 1,  48);
+  
+    oled_line(0, 15, 127, 15);
+
+  
+  
+  return;
+
+//  ang_f = monitor.enc_pos*180.0f/PWM_RANGE_PULSE;
+
+  //ang = ang - 90.0;
+  ang_f = ang_f - 90.0f;
+
+//  sprintf(str_temp, "%i", ang);
+  sprintf(str_temp, "%.*f", 1, ang_f);
+
+  l = strlen(str_temp);
+
+  if (l == 1) x = 60;
+  if (l == 2) x = 56;
+  if (l == 3) x = 52;
+  if (l == 4) x = 48;
+  if (l == 5) x = 46;
+
+
+//  if (ang < 10) x = 60;
+//  else if ((ang >= 10) && (ang < 100)) x = 56;
+//  else if (ang >= 100) x = 52;
+
+//  sprintf(str_temp, "%i", ang);
+  oled_put_str_xy(str_temp, x,  50);
+
+#define BAT_V_LO 6000
+#define BAT_V_HI 8400
+
+//  vbat = monitor.value[0];
+//  vbat = in_pack.vbat;
+
+  bat_lev = vbat - BAT_V_LO;
+
+  if (bat_lev < 0) bat_lev = 0;
+
+  bat_lev = bat_lev * 10/(BAT_V_HI - BAT_V_LO);
+
+  if (bat_lev > 9) bat_lev = 9;
+
+//  str_temp[0] = 179; //empty
+//  str_temp[1] = 188; //full
+
+  str_temp[0] = 179 + bat_lev; //ampty
+  str_temp[1] = 0;
+
+  oled_put_str_xy(str_temp, 110, 0);
+
+  //connection
+
+//  if (trm_conn) str_temp[0] = 0xda;//0x1D;
+//  else str_temp[0] = 0;
+
+//  str_temp[0] = 179 + bat_lev; //ampty
+  str_temp[1] = 0;
+
+  oled_put_str_xy(str_temp, 96, 0);
+  */
+
+
+
+
+/*
+void vis_tim_proc(uint32_t tag)
+{
+  if (vis_div_cnt < 20) vis_div_cnt++;
+  
+  if (vis_div_cnt == 20)
+  {
+    vis_div_cnt = 0;
+    
+    if (vis_bat_cnt < 10) vis_bat_cnt++;
+    if (vis_bat_cnt == 10) vis_bat_cnt = 0;
+  }
+}
+*/

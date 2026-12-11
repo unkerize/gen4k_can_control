@@ -1,0 +1,11 @@
+autoconnect=1
+comport=com7
+baudrate=115200
+wordsize=8
+stopbits=1
+parity=no
+timeout=50
+trynumber=1
+crccheck=2
+busaddr=1
+rxtx=0

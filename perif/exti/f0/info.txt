@@ -1,0 +1,27 @@
+
+//  NVIC_EnableIRQ(EXTI0_1_IRQn);
+//  NVIC_EnableIRQ(EXTI2_3_IRQn);
+//  NVIC_EnableIRQ(EXTI4_15_IRQn);
+
+void EXTI0_1_IRQHandler(void)
+//EXTI2_3_IRQHandler
+//EXTI4_15_IRQHandler
+{
+  if (exti_check(1) )
+  {
+    pin_set(GPIOA,2);
+
+    exti_reset(1);
+
+    pin_clr(GPIOA,2);
+
+  }
+}
+
+
+  exti_setup(GPIO_PA, 1, EXTI_CFG_FALLING*1 | EXTI_CFG_RISING*0 | EXTI_CFG_ENABLE);
+  NVIC_SetPriority(EXTI0_1_IRQn,  0x2);
+  NVIC_EnableIRQ(EXTI0_1_IRQn);
+
+  priority : F0 0..3, 0-highest
+  default all ints: 3 - lowest

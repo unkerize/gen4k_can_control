@@ -1,0 +1,13 @@
+Listings/
+Output/
+build_log.txt
+flash_log.txt
+*.uvguix.*
+__pycache__/
+*.pyc
+*.dcu
+*.~*
+*.exe
+*.dsk
+xchng/*.zip
+xchng/Gen/

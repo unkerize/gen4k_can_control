@@ -1,0 +1,139 @@
+void oled_vis_work_page0(void)
+{
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  sprintf(str_temp, "%s", "Charge");
+  oled_put_str_xy(str_temp, 0,  0);
+  
+  str_temp[0] = 0xBF;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 54,  0);
+  
+  sprintf(str_temp, "%s", "1023W");
+  oled_put_str_xy(str_temp, 88,  0);
+  
+  oled_set_font((oled_font_t*) &oled_font_7x16);
+  str_temp[0] = 0xB7;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 60,  24);
+
+  
+  sprintf(str_temp, "%s", "68%");
+  oled_put_str_xy(str_temp, 0, 24);
+  
+  
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  
+  sprintf(str_temp, "%.*f%s", 1, 56.6, "A");
+  oled_put_str_xy(str_temp, 88,  22);
+  
+  sprintf(str_temp, "%s", "52.3V");
+  oled_put_str_xy(str_temp, 88, 32);
+  
+  sprintf(str_temp, "%s", "Time:");
+  oled_put_str_xy(str_temp, 0, 56);
+  
+  
+  sprintf(str_temp, "%d%s%d%s", 4, "H ", 32, "m");
+  oled_put_str_xy(str_temp, 80, 56);
+}
+
+void oled_vis_work_page1(void)
+{
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  sprintf(str_temp, "%s", "Charge");
+  oled_put_str_xy(str_temp, 0,  0);
+  
+  str_temp[0] = 0xBF;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 54,  0);
+  
+  sprintf(str_temp, "%s", "1023W");
+  oled_put_str_xy(str_temp, 88,  0);
+  
+  oled_set_font((oled_font_t*) &oled_font_7x16);
+  str_temp[0] = 0xB7;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 60,  24);
+
+  
+  sprintf(str_temp, "%s", "68%");
+  oled_put_str_xy(str_temp, 0, 24);
+  
+  
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  
+  sprintf(str_temp, "%.*f%s", 1, 56.6, "A");
+  oled_put_str_xy(str_temp, 88,  22);
+  
+  sprintf(str_temp, "%s", "52.3V");
+  oled_put_str_xy(str_temp, 88, 32);
+  
+  sprintf(str_temp, "%s", "time");
+  oled_put_str_xy(str_temp, 0, 56);
+  
+  
+  sprintf(str_temp, "%d%s%d%s", 4, "H ", 32, "m");
+  oled_put_str_xy(str_temp, 80, 56);
+}
+
+
+
+void oled_vis_work_page2(void)
+{
+//  oled_set_font((oled_font_t*) &oled_font_7x16);
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+  sprintf(str_temp, "%s", "STANDBY");
+  oled_put_str_xy(str_temp, 0,  0);
+  
+  sprintf(str_temp, "%s", "220V");
+  oled_put_str_xy(str_temp, 90,  0);
+  
+//  str_temp[0] = 0xBF;
+//  str_temp[1] = 0;
+//  oled_put_str_xy(str_temp, 76,  0);
+  
+  
+//  sprintf(str_temp, "%s", "DISCHARGE");
+//  oled_put_str(str_temp);
+  
+  oled_set_font((oled_font_t*) &oled_font_7x16);
+  str_temp[0] = 0xB7;
+  str_temp[1] = 0;
+  oled_put_str_xy(str_temp, 64,  16);
+  
+  oled_set_font((oled_font_t*) &oled_font_7x8);
+  
+//  sprintf(str_temp, "%.*f%s", 1, 56.6, "A");
+//  oled_put_str_xy(str_temp, 0,  16);
+  
+//  sprintf(str_temp, "%d%s", 1023, "W");
+//  oled_put_str_xy(str_temp, 0,  25);
+  
+  
+  switch (vis_bat_flow_state) {
+    case 0: {sprintf(str_temp, "%s", "  "); break;}
+    case 1: {sprintf(str_temp, "%s", "> "); break;}
+    case 2: {sprintf(str_temp, "%s", ">>"); break;}
+  }
+  
+//  oled_put_str_xy(str_temp, 44,  20);
+  
+  sprintf(str_temp, "%s", "68%");
+  oled_put_str_xy(str_temp, 80, 16);
+  
+  sprintf(str_temp, "%s", "52.3V");
+  oled_put_str_xy(str_temp, 80, 25);
+  
+  sprintf(str_temp, "%s", "    BATTERY:");
+  oled_put_str_xy(str_temp, 0, 48);
+  
+  
+  sprintf(str_temp, "%s%", "ON UTILITY");
+  oled_put_str_xy(str_temp, 20, 56);
+}
+

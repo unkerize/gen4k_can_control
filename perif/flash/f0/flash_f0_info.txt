@@ -1,0 +1,152 @@
+//---------------------------------------------------------------------------
+#ifndef _HK_FLASH_CFG_F0_H
+#define _HK_FLASH_CFG_F0_H
+//---------------------------------------------------------------------------
+#ifdef __cplusplus
+ extern "C" {
+#endif
+//---------------------------------------------------------------------------
+// Flash Cfg:
+//-----------------------------
+//----STM32F030----------------
+// STM32F030x4
+#if   defined(STM32F030_4)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  16
+
+// STM32F030x6
+#elif defined(STM32F030_6)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  32
+
+// STM32F030x8
+#elif defined(STM32F030_8)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  64
+
+// STM32F030xC
+#elif defined(STM32F030_C)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  128
+
+//----STM32F070----------------
+// STM32F070x6
+#elif defined(STM32F070_6)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  32
+
+// STM32F070xB
+#elif defined(STM32F070_B)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  64
+
+//----STM32F031----------------
+// STM32F031x4
+#elif defined(STM32F031_4)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  16
+
+// STM32F031x6
+#elif defined(STM32F031_6)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  32
+
+//----STM32F051----------------
+// STM32F051x4
+#elif defined(STM32F051_4)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  16
+
+// STM32F051x6
+#elif defined(STM32F051_6)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  32
+
+// STM32F051x8
+#elif defined(STM32F051_8)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  64
+
+//----STM32F042----------------
+// STM32F042x4
+#elif defined(STM32F042_4)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  16
+
+// STM32F042x6
+#elif defined(STM32F042_6)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  32
+
+//----STM32F038----------------
+// STM32F038xx :: STM32F038x6
+#elif defined(STM32F038_6)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  32
+
+//----STM32F048----------------
+// STM32F048xx :: STM32F048x6
+#elif defined(STM32F048_6)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  32
+
+//----STM32F058----------------
+// STM32F058xx :: STM32F058x8
+#elif defined(STM32F058_8)
+#define FLASH_PAGE_SIZE 1024
+#define FLASH_PAGE_NUM  64
+
+//----STM32F078----------------
+// STM32F078xx :: STM32F078xB
+#elif defined(STM32F078_B)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  64
+
+//----STM32F098----------------
+// STM32F098xx :: STM32F098xC
+#elif defined(STM32F098_C)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  128
+
+//----STM32F072----------------
+// STM32F072x8
+#elif defined(STM32F072_8)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  32
+
+// STM32F072xB
+#elif defined(STM32F072_B)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  64
+
+//----STM32F071----------------
+// STM32F071x8
+#elif defined(STM32F071_8)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  32
+
+// STM32F071xB
+#elif defined(STM32F071_B)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  64
+
+//----STM32F091----------------
+// STM32F091xB
+#elif defined(STM32F091_B)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  64
+
+// STM32F091xC
+#elif defined(STM32F091_C)
+#define FLASH_PAGE_SIZE 2048
+#define FLASH_PAGE_NUM  128
+//---------------------------------------------------------
+#endif // Chips
+//---------------------------------------------------------
+//---------------------------------------------------------------------------
+#ifdef __cplusplus
+}
+#endif // __cplusplus
+//---------------------------------------------------------------------------
+#endif //_HK_FLASH_CFG_F0_H
+//---------------------------------------------------------------------------

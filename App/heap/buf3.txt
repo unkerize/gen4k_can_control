@@ -1,0 +1,183 @@
+void can_bus_monitor(uint32_t tag)
+{
+//  uint8_t bus_act;
+  uint8_t bus_lec;
+
+  uint32_t temp;
+
+  temp = FDCAN1->PSR;
+
+  bus_act = (temp & FDCAN_PSR_ACT) >> FDCAN_PSR_ACT_Pos;
+  bus_lec = (temp & FDCAN_PSR_LEC) >> FDCAN_PSR_LEC_Pos;
+
+  if (can_state == 1)
+  {
+    if (bus_lec == 3)
+    {
+      pin_set(LED_RED_PORT, LED_RED_PIN);
+
+
+
+      can_state = 0;
+    }
+
+    if (bus_lec == 0)
+    {
+      pin_clr(LED_RED_PORT, LED_RED_PIN);
+
+      can_state = 0;
+    }
+  }
+}
+
+
+void _can_tx_test(uint32_t tag)
+{
+  can_tx_header_t header;
+  uint8_t buf[8];
+//  FDCAN1->TXBAR |= 1;
+
+  pin_set(GPIOB, 12);
+
+
+//  header.id = 0;
+//  header.id = 0x02000A02;//0x03000A07; //(3U<<24) | (0U<<16) | (0x0AU<<8) | 3;
+  header.id = 0x02000A01;
+
+  header.id_type = 1;
+  header.tx_frame_type = 0;
+  header.data_len = 8;
+  header.error_state_indy = 0;
+  header.bit_rate_switch = 0;
+  header.fd_format = 0;
+  header.tx_ev_cntrl = 0;
+  header.msg_marker = 0;
+
+  buf[0] = 1;
+  buf[1] = 0;
+  buf[2] = 0;
+  buf[3] = 0;
+  buf[4] = 0;
+  buf[5] = 0;
+  buf[6] = 0;
+  buf[7] = 0;
+
+  if (can_add_tx_msg(&header, buf) != 0) pin_set(LED_RED_PORT, LED_RED_PIN);
+  else pin_clr(LED_RED_PORT, LED_RED_PIN);
+
+  tick_delay_us(2000);
+
+  pin_clr(GPIOB, 12);
+}
+
+
+/*
+void tim_init(void)
+{
+//  RCC->APBENR2 |= RCC_APBENR2_TIM1EN;
+  RCC->APB2ENR |= RCC_APB2ENR_TIM1EN;
+
+  TIM1->PSC = 8-1;
+
+  TIM1->ARR = 10000-1;
+  TIM1->CCMR1 = TIM_CCMR1_OC1M_0*0 | TIM_CCMR1_OC2M_0*6;
+  TIM1->CCMR2 = TIM_CCMR2_OC3M_0*6 | TIM_CCMR2_OC4M_0*0;
+  TIM1->CCER = TIM_CCER_CC2E | TIM_CCER_CC3E;
+
+//  TIM1->CCR1 = 40;
+  TIM1->CCR2 = TIM1->ARR/8*3;
+  TIM1->CCR3 = TIM1->ARR/8*3;
+//  TIM1->DIER = TIM_DIER_UIE;
+  TIM1->CR1 = TIM_CR1_CEN;
+  TIM1->BDTR = TIM_BDTR_MOE;
+}
+*/
+
+
+void tim_init(void)
+{
+  tim_clk_en(TIM1);
+
+
+//  RCC->APBENR2 |= RCC_APBENR2_TIM1EN;
+  RCC->APB2ENR |= RCC_APB2ENR_TIM1EN;
+
+//  TIM1->PSC = 16-1;
+
+  TIM1->ARR = F_CPU/50000;
+  TIM1->CCMR1 = TIM_CCMR1_OC1M_0*6;// | TIM_CCMR1_OC2M_0*6;
+//  TIM1->CCMR2 = TIM_CCMR2_OC3M_0*6 | TIM_CCMR2_OC4M_0*0;
+  TIM1->CCER = TIM_CCER_CC1E | TIM_CCER_CC1NE;//TIM_CCER_CC2E;
+
+//  TIM1->CCR1 = 40;
+  TIM1->CCR1 = TIM1->ARR/4;
+//  TIM1->CCR2 = TIM1->ARR/8*2;
+//  TIM1->DIER = TIM_DIER_UIE;
+  TIM1->CR1 = TIM_CR1_CEN;
+  TIM1->BDTR = TIM_BDTR_MOE;
+}
+-------------------
+-------------------
+
+
+// ADC
+#define ADC_CHAN_NUM 1
+adc_t adch;
+int16_t adc_buf_raw[ADC_CHAN_NUM];
+//int16_t adc_buf[2];
+uint8_t adc_channels[] = {1};//{ADC_VREF_CHAN};
+
+#define FLT_EXP 8
+#define FLT_BUF_SZIE get_filter_size(ADC_CHAN_NUM, FLT_EXP)
+uint8_t flt_buf[FLT_BUF_SZIE];
+filter_t flt;
+
+
+// ADC implementation
+
+void adc_filer(uint32_t tag)
+{
+  filter_step(&flt);
+}
+
+uint8_t filter_ev;
+
+void adc_handler(void)
+{
+//  st_set_event(filter_ev, 0);
+//  adc_dis(&adch);
+  filter_step(&flt);
+//  monitor.values[0] = (monitor.adc_buf[0]*16400) >> 12;
+//  monitor.values[0] = adc_calc_vcc(adc_buf_raw[0]);
+//  adc_start(&adch);
+}
+
+void adc_inst(void)
+{
+//  adc_set_clk_rcc(ADC_CLK_RCC_SYSCLK*1 | ADC_CLK_RCC_PLL_P*0, 0);
+
+  adch.port = ADC1;
+
+  adch.buf = adc_buf_raw;
+  adch.channels = adc_channels;
+  adch.chan_num = ADC_CHAN_NUM;
+  adch.sample_const = 7;
+  adch.handler = adc_handler;
+
+  adch.clk_mode = 0;//F0
+//  adch.clk_mode = ADC_CLK_PCLK_4; //G0
+//  adch.clk_mode = ADC_CLK_HCLK_1; //G4
+
+//  adch.clk_div = ADC_PRESC_2; //G0, G4
+  adch.clk_div = 0; //F0
+
+  adch.trig_en = 0;   // 0-not used, 1-positiv, 2-negative, 3-togle
+  adch.trig_sel = 14; //
+
+  adch.mode  = 1;
+  adch.drive = 1;
+
+  adc_init(&adch);
+  adc_start(&adch);
+}
+

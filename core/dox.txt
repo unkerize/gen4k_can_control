@@ -1,0 +1,16 @@
+rts Usage:
+
+1) declare rts stack size:
+  #define RTS_STACK_SIZE 64
+
+2) declare rts stack buf:
+  uint32_t rts_stack[RTS_STACK_SIZE];
+
+3) declare rts task ID: <option>
+  uint8_t rts_task_id;
+
+4) declare rts task:
+  void rts_main(void) {}
+
+5) call rts add:
+  rts_task_id = rtsAddTask(&rts_main, &rts_stack[RTS_STACK_SIZE-1], 1);

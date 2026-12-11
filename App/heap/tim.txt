@@ -1,0 +1,43 @@
+#define TIM14_FREQ 20000
+#define TIM_PORT TIM3
+
+void tim_init(void)
+{
+//	RCC->APB1ENR |= RCC_APB1ENR_TIM14EN;
+	RCC->APB1ENR |= RCC_APB1ENR_TIM3EN;
+  
+//  TIM14->ARR = (F_APB1/TIM14_FREQ)-1;
+  TIM_PORT->ARR = 4800-1;
+  TIM_PORT->CCMR1 = 6 * TIM_CCMR1_OC1M_0 | 6 * TIM_CCMR1_OC2M_0;
+  TIM_PORT->CCER = TIM_CCER_CC1E | TIM_CCER_CC2E;
+  TIM_PORT->CCR1 = TIM_PORT->ARR/4;
+  TIM_PORT->CCR2 = TIM_PORT->ARR/4;
+  TIM_PORT->DIER = TIM_DIER_UIE;
+  TIM_PORT->CR1 = TIM_CR1_CEN;
+  
+//  NVIC_EnableIRQ(TIM14_IRQn);
+  NVIC_EnableIRQ(TIM3_IRQn);
+  NVIC_SetPriority(TIM3_IRQn,  0x1);
+}
+
+void TIM14_IRQHandler(void)
+{
+//  pin_set(GPIOA,0);
+
+//  TIM14->SR &= ~TIM_SR_UIF;
+  TIM14->SR = 0;
+  
+//  pin_clr(GPIOA,0);
+  
+}
+
+void TIM3_IRQHandler(void)
+{
+//  pin_set(GPIOA,0);
+
+//  TIM14->SR &= ~TIM_SR_UIF;
+  TIM_PORT->SR = 0;
+  
+//  pin_clr(GPIOA,0);
+}
+

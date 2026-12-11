@@ -1,0 +1,5 @@
+G0 -OK
+F0 - todo
+G4 ??
+ -work, bat
+  wakeup_tim -> period -> incorrect period_time
