@@ -219,7 +219,8 @@ typedef struct {
   uint32_t rx_cnt; // CAN frames received
   uint8_t adj;     // 1 - operative set point is edited (keys of SYS or command 7), not applied yet
   uint8_t reg_mode;
-  uint16_t res;
+  uint8_t psu_out; // PSU: 1 - output on
+  uint8_t res;
   float adj_val;   // edited value: A (RegMode I) or W (RegMode P)
   uint16_t fan_rpm;
   uint8_t fan_set;  // %, requested by SYS, 0 - auto of PS
@@ -290,6 +291,7 @@ void nts_cm2(void)
   m.rx_cnt = ps_rx_cnt();
   m.adj = scr_adj_get(&m.adj_val);
   m.reg_mode = cfg.reg_mode;
+  m.psu_out = chg_get_out();
   m.res = 0;
   m.fan_rpm = ps_fan.rpm;
   m.fan_set = (uint8_t) ps_fan.duty_set;
@@ -492,7 +494,7 @@ kbp_t kb_cfg;
 
 static const char* const vis_txt_off_on[] = {"Off", "On"};
 static const char* const vis_txt_vsel[]   = {"Norm", "Full"};
-static const char* const vis_txt_reg[]    = {"I (current)", "P (power)"};
+static const char* const vis_txt_reg[]    = {"I (current)", "P (power)", "PSU"};
 static const char* const vis_txt_fan[]    = {"PS (auto)", "SYS"};
 static const char* const vis_txt_no_yes[] = {"No", "Yes"};
 
@@ -516,18 +518,34 @@ static const char* chk(const vis_menu_t* m, int32_t r, uint8_t ok_lt, uint8_t st
 #define CHK_GT(lim, msg) chk(m, r, 0, 1, lim, msg) // value > lim
 #define CHK_GE(lim, msg) chk(m, r, 0, 0, lim, msg) // value >= lim
 
-// BatVlo < Vnorm <= Vfull < BatVhi
+// BatVlo < Vnorm <= Vfull < BatVhi; RegMode PSU: Vnorm is not checked (task_cld.txt 8.3)
+static uint8_t chk_psu(void)
+{
+  return cfg.reg_mode == CFG_REG_PSU;
+}
 static const char* chk_v_full(const vis_menu_t* m, int32_t r)
 {
-  const char* s = CHK_GE(cfg.v_norm, "Must be >=\nVnorm");
+  const char* s = chk_psu() ? 0 : CHK_GE(cfg.v_norm, "Must be >=\nVnorm");
   return s ? s : CHK_LT(cfg.bat_vhi, "Must be <\nBatVhi");
 }
 static const char* chk_v_norm(const vis_menu_t* m, int32_t r)
 {
-  const char* s = CHK_LE(cfg.v_full, "Must be <=\nVfull");
+  const char* s;
+
+  if (chk_psu()) return 0;
+  s = CHK_LE(cfg.v_full, "Must be <=\nVfull");
   return s ? s : CHK_GT(cfg.bat_vlo, "Must be >\nBatVlo");
 }
-static const char* chk_bat_vlo(const vis_menu_t* m, int32_t r) { return CHK_LT(cfg.v_norm, "Must be <\nVnorm"); }
+static const char* chk_bat_vlo(const vis_menu_t* m, int32_t r) { return chk_psu() ? 0 : CHK_LT(cfg.v_norm, "Must be <\nVnorm"); }
+
+// RegMode I / P: Vnorm must be valid for charge
+static const char* chk_reg_mode(const vis_menu_t* m, int32_t r)
+{
+  if (r == CFG_REG_PSU) return 0;
+  if (cfg.v_norm > cfg.v_full) return "Vnorm must\nbe <= Vfull";
+  if (cfg.v_norm <= cfg.bat_vlo) return "Vnorm must\nbe > BatVlo";
+  return 0;
+}
 static const char* chk_bat_vhi(const vis_menu_t* m, int32_t r) { return CHK_GT(cfg.v_full, "Must be >\nVfull"); }
 
 // Istart <= Imax, Idef <= Imax
@@ -571,7 +589,7 @@ static const vis_menu_t vis_items_chg[] = {
   VIS_F("Vfull, V",      cfg.v_full,       480, 585,  1, 10,  chk_v_full),
   VIS_F("Vnorm, V",      cfg.v_norm,       480, 585,  1, 10,  chk_v_norm),
   VIS_LIST("Vsel",       cfg.v_sel,        vis_txt_vsel, 0),
-  VIS_LIST("RegMode",    cfg.reg_mode,     vis_txt_reg,  0),
+  VIS_LIST("RegMode",    cfg.reg_mode,     vis_txt_reg,  chk_reg_mode),
   VIS_F("Imax, A",       cfg.i_max,        10,  750,  1, 10,  chk_i_max),
   VIS_F("Idef, A",       cfg.i_def,        0,   750,  1, 10,  chk_i_def),
   VIS_F("Pmax, W",       cfg.p_max,        100, 4000, 0, 100, chk_p_max),
@@ -878,7 +896,35 @@ static void scr_work(void)
   }
 }
 
-// h_wk of vis: WAIT and WORK
+// PSU (task_cld.txt 12.6)
+static void scr_psu(void)
+{
+  char s[24];
+
+  if (vis_get_key() == VIS_KB_ENT) chg_toggle_out();
+
+  oled_put_str_xy(chg_get_out() ? "PSU on" : "PSU off", 0, 0);
+
+  if (ps_link() == 0)
+  {
+    oled_put_str_xy("No PS", 128 - 5 * 8, 0);
+    scr_row(1, "Vout", "--.-", "V", 0);
+    scr_row(2, "Iout", "--.-", "A", 0);
+    scr_row(3, "Pout", "--", "W", 0);
+    return;
+  }
+
+  scr_fmt(s, ps_tel.out_v, 1);
+  scr_row(1, "Vout", s, "V", 0);
+
+  scr_fmt(s, ps_tel.out_i, 1);
+  scr_row(2, "Iout", s, "A", 0);
+
+  scr_fmt(s, ps_tel.out_p, 0);
+  scr_row(3, "Pout", s, "W", 0);
+}
+
+// h_wk of vis: WAIT, WORK and PSU
 void scr_work_proc(void)
 {
   if (++scr_div >= (VIS_FRAME_HZ / 5)) // 200 ms
@@ -890,7 +936,8 @@ void scr_work_proc(void)
 
   scr_adj_keys();
 
-  if (chg_mode() == CHG_MODE_WORK) scr_work();
+  if (chg_mode() == CHG_MODE_PSU) scr_psu();
+  else if (chg_mode() == CHG_MODE_WORK) scr_work();
   else scr_wait();
 }
 
@@ -1038,8 +1085,9 @@ void app_task(uint32_t tag)
   if (app_conn_off) app_conn_off--;
   app_pin(LED_CONN_PORT, LED_CONN_PIN, link && (app_conn_off == 0));
 
-  // LED_ACTIVE: charge - on, done - blink
-  if (mode == CHG_MODE_WORK) app_pin(LED_ACTIVE_PORT, LED_ACTIVE_PIN, chg_ready() ? app_blink(LED_READY_HZ, LED_READY_ON, LED_READY_OFF) : 1);
+  // LED_ACTIVE: charge - on, done - blink; PSU - on while link and AC
+  if (mode == CHG_MODE_PSU) app_pin(LED_ACTIVE_PORT, LED_ACTIVE_PIN, chg_get_out() && link && (ps_tel.in_v >= GEN_ON_V));
+  else if (mode == CHG_MODE_WORK) app_pin(LED_ACTIVE_PORT, LED_ACTIVE_PIN, chg_ready() ? app_blink(LED_READY_HZ, LED_READY_ON, LED_READY_OFF) : 1);
   else app_pin(LED_ACTIVE_PORT, LED_ACTIVE_PIN, 0);
 
   // LED_FAIL

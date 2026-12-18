@@ -14,6 +14,7 @@
 #define CHG_MODE_WORK 1 // charge (generator is on)
 #define CHG_MODE_FAIL 2 // fail latched, reset by operator
 #define CHG_MODE_MENU 3 // menu: PS current 0, no charge, no fails control
+#define CHG_MODE_PSU  4 // RegMode PSU: Vnorm / Imax, no charge (task_cld.txt section 12)
 
 // fails, order = priority of display
 #define CHG_F_PS_ALARM 0x01
@@ -57,6 +58,9 @@ void chg_set_pset(float p);
 
 float chg_get_ips(void);            // current set point of PS now
 float chg_get_vset(void);           // voltage set point (by Vsel)
+
+uint8_t chg_get_out(void);          // PSU: 1 - output on
+void chg_toggle_out(void);          // PSU: output on / off (key ENT), off after power on and fail
 
 //---------------------------------------------------------------------------
 #ifdef __cplusplus

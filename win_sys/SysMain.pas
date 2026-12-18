@@ -80,7 +80,8 @@ type
     rx_cnt: longword;
     adj: byte;
     reg_mode: byte;
-    res: word;
+    psu_out: byte;
+    res: byte;
     adj_val: single;
     fan_rpm: word;
     fan_set: byte;
@@ -240,7 +241,7 @@ implementation
 {$R *.DFM}
 
 const
-  MODE_NAMES: array[0..3] of string = ('WAIT', 'WORK', 'FAIL', 'MENU');
+  MODE_NAMES: array[0..4] of string = ('WAIT', 'WORK', 'FAIL', 'MENU', 'PSU');
   FAIL_NAMES: array[0..FAIL_NUM - 1] of string = (
     'PS ALARM', 'BAT V HIGH', 'BAT V LOW', 'GEN V LOW',
     'GEN V HIGH', 'GEN F LOW', 'GEN F HIGH', 'PS NO LINK');
@@ -277,7 +278,7 @@ end;
 
 function ModeName(b: byte): string;
 begin
-  if b <= 3 then Result := MODE_NAMES[b] else Result := IntToStr(b);
+  if b <= 4 then Result := MODE_NAMES[b] else Result := IntToStr(b);
 end;
 
 function FailsText(f: byte): string;
@@ -609,6 +610,11 @@ begin
   ci := clWindowText;
   cp := clWindowText;
 
+  if m.reg_mode = 2 then
+  begin
+    ci := clGray;
+    cp := clGray;
+  end else
   if m.reg_mode = 0 then
   begin
     cp := clGray;
@@ -656,7 +662,7 @@ begin
   DefPar(0,  'CHARGE', 'Vfull',        'V',  0, 1, 0, 48.0, 58.5, '');
   DefPar(1,  'CHARGE', 'Vnorm',        'V',  0, 1, 0, 48.0, 58.5, '');
   DefPar(2,  'CHARGE', 'Vsel',         '',   2, 0, 0, 0, 1, 'Norm,Full');
-  DefPar(3,  'CHARGE', 'RegMode',      '',   2, 0, 0, 0, 1, 'I (current),P (power)');
+  DefPar(3,  'CHARGE', 'RegMode',      '',   2, 0, 0, 0, 2, 'I (current),P (power),PSU');
   DefPar(4,  'CHARGE', 'Imax',         'A',  0, 1, 0, 1.0, 75.0, '');
   DefPar(5,  'CHARGE', 'Idef',         'A',  0, 1, 0, 0.0, 75.0, '');
   DefPar(6,  'CHARGE', 'Pmax',         'W',  0, 0, 0, 100, 4000, '');
@@ -1005,6 +1011,7 @@ begin
     if (m.ofl <> Prev.ofl) and (m.ofl = 2) then ev := ev + 'PS offline written ';
     if (m.ofl <> Prev.ofl) and (m.ofl = 3) then ev := ev + 'PS offline no answer ';
     if m.fan_fail <> Prev.fan_fail then ev := ev + YesNo(m.fan_fail, 'FAN STOPPED ', 'fan ok ');
+    if m.psu_out <> Prev.psu_out then ev := ev + YesNo(m.psu_out, 'PSU on ', 'PSU off ');
   end;
   ev := Trim(ev);
   if ev <> '' then AddEvent(ev);
@@ -1027,10 +1034,12 @@ var
   c: TColor;
 begin
   MonVal[MV_MODE].Caption := ModeName(m.mode);
+  if m.mode = 4 then MonVal[MV_MODE].Caption := 'PSU ' + YesNo(m.psu_out, 'on', 'off');
   c := clWindowText;
   if m.mode = 1 then c := clGreen;
   if m.mode = 2 then c := clRed;
   if m.mode = 3 then c := clBlue;
+  if (m.mode = 4) and (m.psu_out <> 0) then c := clGreen;
   MonVal[MV_MODE].Font.Color := c;
 
   MonVal[MV_GEN].Caption := YesNo(m.gen, 'on', 'off');

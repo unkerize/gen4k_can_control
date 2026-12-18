@@ -40,10 +40,17 @@ static uint8_t chg_rdy;
 static uint8_t chg_rdy_ev;
 static uint32_t chg_rdy_ms;
 static uint8_t chg_vsel_prev;
+static uint8_t chg_out; // PSU: 1 - output on (Imax), 0 - off (current 0)
 
 //---------------------------------------------------------------------------
+static uint8_t chg_psu(void)
+{
+  return cfg.reg_mode == CFG_REG_PSU;
+}
+
 static float chg_vset(void)
 {
+  if (chg_psu()) return cfg.v_norm;
   return (cfg.v_sel == CFG_VSEL_FULL) ? cfg.v_full : cfg.v_norm;
 }
 
@@ -78,18 +85,20 @@ static void chg_gen_check(uint8_t link)
   chg_gen_on = on;
 }
 
-// gen = 1: fails of generator are controlled (WORK)
+// gen = 1: fails of generator are controlled (WORK); PSU: only PS ALARM, no link is not fail
 static uint32_t chg_fail_cond(uint8_t link, uint8_t gen)
 {
   uint32_t c;
   float t;
 
-  if (link == 0) return CHG_F_NO_LINK; // telemetry is not valid
+  if (link == 0) return chg_psu() ? 0 : CHG_F_NO_LINK; // telemetry is not valid
 
   c = 0;
 
   t =(ps_tel.t_in > ps_tel.t_out) ? ps_tel.t_in : ps_tel.t_out;
   if ( (ps_tel.status & PS_STATUS_ALARM_MASK) || (t > cfg.ps_tmax) ) c |= CHG_F_PS_ALARM;
+
+  if (chg_psu()) return c;
 
   if (ps_tel.out_v > cfg.bat_vhi) c |= CHG_F_BAT_VHI;
   if (ps_tel.out_v < cfg.bat_vlo) c |= CHG_F_BAT_VLO;
@@ -218,7 +227,7 @@ static void chg_restart(void)
   chg_block = 1;
   chg_block_start = tick_get_count();
   chg_rdy = 0;
-  chg_md = CHG_MODE_WAIT; // generator is on - WORK at next tick, ramp from Istart
+  chg_md = chg_psu() ? CHG_MODE_PSU : CHG_MODE_WAIT; // generator is on - WORK at next tick, ramp from Istart
 }
 
 static void chg_task(uint32_t tag)
@@ -228,6 +237,8 @@ static void chg_task(uint32_t tag)
   ps_set_timeout(cfg.ps_timeout * 1000);
   link = ps_link();
   chg_gen_check(link);
+
+  if (chg_psu() == 0) chg_out = 0; // PSU starts with output off
 
   if (chg_menu) // PS output 0, fails are not controlled
   {
@@ -241,7 +252,24 @@ static void chg_task(uint32_t tag)
 
   if (chg_md == CHG_MODE_MENU) chg_restart();
 
+  if ( (chg_md != CHG_MODE_FAIL) && (chg_psu() != (chg_md == CHG_MODE_PSU)) ) chg_restart(); // RegMode changed by NTS
+
   switch (chg_md) {
+    case CHG_MODE_PSU: {
+      chg_rdy = 0;
+      chg_fail_check(link, 0);
+      if (chg_fl)
+      {
+        chg_out = 0;
+        chg_md = CHG_MODE_FAIL;
+        break;
+      }
+
+      chg_ips = chg_out ? cfg.i_max : 0.0f; // set points are kept without link, sent at once on link
+      ps_set_online(cfg.v_norm, chg_ips);
+      break;
+    }
+
     case CHG_MODE_WAIT: {
       chg_rdy = 0;
       if (chg_gen_on == 0) // new charge starts with default set points
@@ -293,7 +321,7 @@ static void chg_task(uint32_t tag)
 
     case CHG_MODE_FAIL: {
       chg_fail_check(link, chg_gen_on); // count of fails can grow
-      chg_ips = (chg_fl & CHG_F_BAT_VHI) ? 0.0f : cfg.i_start;
+      chg_ips = ( chg_psu() || (chg_fl & CHG_F_BAT_VHI) ) ? 0.0f : cfg.i_start;
       ps_set_online(cfg.v_norm, chg_ips);
       break;
     }
@@ -396,9 +424,20 @@ float chg_get_vset(void)
   return chg_vset();
 }
 
+uint8_t chg_get_out(void)
+{
+  return chg_out;
+}
+
+void chg_toggle_out(void)
+{
+  if (chg_md != CHG_MODE_PSU) return;
+  chg_out = ! chg_out;
+}
+
 void chg_init(void)
 {
-  chg_md = CHG_MODE_WAIT;
+  chg_md = chg_psu() ? CHG_MODE_PSU : CHG_MODE_WAIT;
   chg_block = 1; // time for PS to answer after power on
   chg_block_start = tick_get_count();
   chg_iset = cfg.i_def;

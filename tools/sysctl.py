@@ -36,12 +36,14 @@ def mon(s):
         return
     t = struct.unpack('<11f2I', d[:52])
     sv, si, iset, pset = struct.unpack('<4f', d[52:68])
-    link, mode, fails, ready, gen, ofl, seq, rx, adj, reg, res, adjv = struct.unpack('<6BHI2BHf', d[68:88])
+    link, mode, fails, ready, gen, ofl, seq, rx, adj, reg, out, res, adjv = struct.unpack('<6BHI4Bf', d[68:88])
     rpm, fset, ftgt, fmin, ffail, fok, _ = struct.unpack('<H6B', d[88:96])
-    modes = ['WAIT', 'WORK', 'FAIL', 'MENU']
+    modes = ['WAIT', 'WORK', 'FAIL', 'MENU', 'PSU']
+    if mode == 4:
+        print('PSU output %s' % ('on' if out else 'off'))
     print('mode %s link %d gen %d fails 0x%02X | Vin %.1f F %.2f Pin %.0f | Vout %.2f Iout %.2f Pout %.0f '
           'Ilim %.1f | Tin %.0f Tout %.0f | status 0x%08X | set %.1fV %.1fA | Iset %.1f Pset %.0f' %
-          (modes[mode] if mode < 4 else mode, link, gen, fails, t[0], t[1], t[3], t[4], t[5], t[6], t[7],
+          (modes[mode] if mode < len(modes) else mode, link, gen, fails, t[0], t[1], t[3], t[4], t[5], t[6], t[7],
            t[8], t[9], t[11], sv, si, iset, pset))
     print('fan: set %d%% tgt %d%% min %d%% rpm %d fail %d ok %d' % (fset, ftgt, fmin, rpm, ffail, fok))
 

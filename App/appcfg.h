@@ -15,6 +15,7 @@
 
 #define CFG_REG_I 0
 #define CFG_REG_P 1
+#define CFG_REG_PSU 2 // power supply mode, task_cld.txt section 12
 
 // crc must be the last 2 bytes (flash module), size multiple of 4 - no tail padding
 typedef struct {
